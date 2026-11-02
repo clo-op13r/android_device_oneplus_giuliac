@@ -6,6 +6,10 @@ ro.surface_flinger.set_display_power_timer_ms=1000
 ro.surface_flinger.set_idle_timer_ms=1000
 ro.surface_flinger.set_touch_timer_ms=200
 
+# Laminar
+debug.hwui.use_hint_manager=true
+debug.sf.enable_adpf_cpu_hint=true
+
 # OPlus Camera
 ro.vendor.oplus.market.enname=OnePlus Ace 5
 ro.vendor.oplus.market.name=OnePlus Ace 5
