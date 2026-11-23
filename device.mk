@@ -51,7 +51,7 @@ PRODUCT_PACKAGES += \
 
 # OnePlus Settings
 PRODUCT_PACKAGES += \
-    OnePlusSettings
+    DeviceSettings
 
 # OPlus Camera
 $(call inherit-product-if-exists, vendor/oplus/camera/giuliac/opluscamera.mk)
@@ -62,7 +62,6 @@ DEVICE_PACKAGE_OVERLAYS += \
 
 PRODUCT_PACKAGES += \
     KeyHandlerResTarget \
-    OnePlusSettingsResTarget \
     OPlusFrameworksResTarget \
     OPlusGameSpaceResTarget \
     OPlusSettingsProviderResTarget \
