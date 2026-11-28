@@ -32,9 +32,7 @@ PRODUCT_PACKAGES += \
     hwservicemanager
 
 # Init
-PRODUCT_PACKAGES += \n    init.haptics.rc
-# LiveDisplay
-$(call soong_config_set_bool,OPLUS_LINEAGE_LIVEDISPLAY_HAL,ENABLE_SE,false)
+PRODUCT_PACKAGES +=     init.haptics.rc
 
 # OnePlus Settings
 PRODUCT_PACKAGES += \
@@ -45,7 +43,7 @@ $(call inherit-product-if-exists, vendor/oplus/camera/giuliac/opluscamera.mk)
 
 # Overlays
 DEVICE_PACKAGE_OVERLAYS += \
-    $(LOCAL_PATH)/overlay-lineage
+    $(LOCAL_PATH)/overlay-custom
 
 PRODUCT_PACKAGES += \
     KeyHandlerResTarget \
@@ -67,19 +65,13 @@ PRODUCT_SOONG_NAMESPACES += \
 $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
 $(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
-# Touch features
-$(call soong_config_set_bool,OPLUS_LINEAGE_TOUCH_HAL,ENABLE_GM,true)
-$(call soong_config_set,OPLUS_LINEAGE_TOUCH_HAL,HTPR_ENABLE_NODE,REPORT_RATE_NODE)
-$(call soong_config_set,OPLUS_LINEAGE_TOUCH_HAL,HTPR_ENABLE_VALUE,6)
-
 # Vibrator
-PRODUCT_PACKAGES += \
-    vendor.qti.hardware.vibrator.service
+PRODUCT_PACKAGES +=     vendor.qti.hardware.vibrator.service
 
-$(call soong_config_set,qti_vibrator,use_effect_stream,true)
-$(call soong_config_set,qti_vibrator,use_effect_stream_strength,true)
-$(call soong_config_set,qti_vibrator,use_primitive_effect_stream,true)
-$(call soong_config_set,qti_vibrator,effect_lib,libqtivibratoreffect.oplus_sm8650-richtap)
+
+
+
+
 
 # WiFi firmware symlinks
 PRODUCT_PACKAGES += \
