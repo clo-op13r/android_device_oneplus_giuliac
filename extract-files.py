@@ -77,8 +77,6 @@ blob_fixups: blob_fixups_user_type = {
         .regex_replace(
         r'(service vendor\.camera-provider .*?\n)',
         r'\1    setenv JE_MALLOC_ZERO_FILLING 1\n'),
-    'vendor/lib64/libcwb_qcom_aidl.so': blob_fixup()
-        .add_needed('libui_shim.so'),
     (
         'odm/lib64/camera/components/com.oplus.node.mvgsat.so',
         'odm/lib64/camera/components/com.oplus.node.sstabphoto.so',
@@ -90,23 +88,3 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libui.so', 'libui-stock.so'),
     'vendor/lib64/libui-stock.so': blob_fixup()
         .replace_needed('android.hardware.graphics.common-V4-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
-}  # fmt: skip
-
-module = ExtractUtilsModule(
-    'giuliac',
-    'oneplus',
-    namespace_imports=namespace_imports,
-    blob_fixups=blob_fixups,
-    lib_fixups=lib_fixups,
-)
-
-add_generated_thermal_engine_config(
-    module,
-    horae_target_config='system_ext/etc/horae/horae_SM8650.conf',
-)
-
-if __name__ == '__main__':
-    utils = ExtractUtils.device_with_common(
-        module, 'sm8650-common', module.vendor
-    )
-    utils.run()
