@@ -896,6 +896,7 @@ odm/lib64/libQnnHtpV75CalculatorStub.so
 odm/lib64/libQnnHtpV75Stub.so
 odm/lib64/libQnnSaver.so
 odm/lib64/libQnnSystem.so
+odm/lib64/libaiboost.so
 odm/lib64/libhta_hexagon_runtime_snpe.so
 
 # NFC
