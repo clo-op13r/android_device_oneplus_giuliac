@@ -39,7 +39,8 @@ PRODUCT_PACKAGES += \
     hwservicemanager
 
 # Init
-PRODUCT_PACKAGES +=     init.haptics.rc
+PRODUCT_PACKAGES += \
+    init.haptics.rc
 
 # OnePlus Settings
 PRODUCT_PACKAGES += \
@@ -73,12 +74,13 @@ $(call soong_config_set,surfaceflinger,frame_rate_category_high,120)
 $(call soong_config_set,surfaceflinger,frame_rate_category_min,60)
 
 # Vibrator
-PRODUCT_PACKAGES +=     vendor.qti.hardware.vibrator.service
+PRODUCT_PACKAGES += \
+    vendor.qti.hardware.vibrator.service
 
-
-
-
-
+$(call soong_config_set,qti_vibrator,use_effect_stream,true)
+$(call soong_config_set,qti_vibrator,use_effect_stream_strength,true)
+$(call soong_config_set,qti_vibrator,use_primitive_effect_stream,true)
+$(call soong_config_set,qti_vibrator,effect_lib,libqtivibratoreffect.oplus_sm8650-richtap)
 
 # WiFi firmware symlinks
 PRODUCT_PACKAGES += \

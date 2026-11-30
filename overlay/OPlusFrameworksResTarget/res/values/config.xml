@@ -419,7 +419,7 @@
 
          Note: If the display supports multiple resolutions, please define the path config based on
          the highest resolution so that it can be scaled correctly in each resolution. -->
-    <string translatable=false name=config_mainDisplayShape>
+    <string name="config_mainDisplayShape" translatable="false">
         M 115,0
         L 1149,0
         A 115,115 0 0,1 1264,115
