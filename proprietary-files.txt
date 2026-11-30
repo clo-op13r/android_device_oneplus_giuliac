@@ -909,7 +909,6 @@ odm/lib64/libui.so:vendor/lib64/libui-stock.so;FIX_SONAME
 
 # OPLUS Display
 odm/bin/hw/vendor.oplus.hardware.displaypanelfeature-service
-odm/bin/cwb_utils_aidl
 odm/etc/display/cwb_weightspos.json
 odm/etc/init/vendor.oplus.hardware.displaypanelfeature-service.rc
 odm/etc/vintf/manifest/manifest_displaycolorfeature_aidl.xml
