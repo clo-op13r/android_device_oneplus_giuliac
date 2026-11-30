@@ -973,6 +973,7 @@ odm/firmware/tp/23868/libaifilm.so
 odm/firmware/tp/23868/model.tflite
 odm/firmware/tp/23869/libaifilm.so
 odm/firmware/tp/23869/model.tflite
+odm/lib64/libtensorflowlite_oplus.so
 
 
 # VPU firmware
