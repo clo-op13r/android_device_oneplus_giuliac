@@ -173,7 +173,7 @@
         <point>130,-800</point>
         <point>140,-580</point>
         <point>150,-320</point>
-        <point>160,0</point>
+        <point>160,25</point>
     <!-- #endif /* OPLUS_BUG_STABILITY */ -->
     </reference>
     <reference name="DEFAULT_DEVICE_CATEGORY_EARPIECE_VOLUME_CURVE">

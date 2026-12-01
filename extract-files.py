@@ -84,3 +84,28 @@ blob_fixups: blob_fixups_user_type = {
         .replace_needed('libui.so', 'libui-stock.so'),
     'vendor/lib64/libui-stock.so': blob_fixup()
         .replace_needed('android.hardware.graphics.common-V4-ndk.so', 'android.hardware.graphics.common-V7-ndk.so'),
+    'odm/etc/resourcemanager.xml': blob_fixup()
+        # Disable the DSP speaker protector that limits output volume
+        .regex_replace('<speaker_protection_enabled>1</speaker_protection_enabled>',
+                       '<speaker_protection_enabled>0</speaker_protection_enabled>'),
+}  # fmt: skip
+
+module = ExtractUtilsModule(
+    'giuliac',
+    'oneplus',
+    namespace_imports=namespace_imports,
+    blob_fixups=blob_fixups,
+    lib_fixups=lib_fixups,
+    add_firmware_proprietary_file=True,
+)
+
+add_generated_thermal_engine_config(
+    module,
+    horae_target_config='system_ext/etc/horae/horae_SM8650.conf',
+)
+
+if __name__ == '__main__':
+    utils = ExtractUtils.device_with_common(
+        module, 'sm8650-common', module.vendor
+    )
+    utils.run()
