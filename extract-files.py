@@ -103,6 +103,7 @@ add_generated_thermal_engine_config(
     module,
     horae_target_config='system_ext/etc/horae/horae_SM8650.conf',
 )
+module.blob_fixups.pop('odm/etc/temperature_profile/sys_thermal_control_config.xml', None)
 
 if __name__ == '__main__':
     utils = ExtractUtils.device_with_common(
